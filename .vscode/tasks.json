@@ -1,0 +1,27 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "uni: dev:h5",
+      "type": "shell",
+      "command": "pnpm dev:h5",
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "vite",
+        "pattern": { "regexp": "^\\s*(error|Error)[: ](.*)$", "severity": 1, "message": 2 },
+        "background": {
+          "activeBegin": "Compiling\\.\\.\\.",
+          "activeEnd": "ready in \\d+"
+        }
+      }
+    },
+    {
+      "label": "uni: dev:mp-weixin",
+      "detail": "编译到 dist/dev/mp-weixin，用微信开发者工具导入该目录调试",
+      "type": "shell",
+      "command": "pnpm dev:mp-weixin",
+      "isBackground": true,
+      "problemMatcher": []
+    }
+  ]
+}
