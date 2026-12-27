@@ -1,13 +1,17 @@
 {
-  "$schema": "https://json.schemastore.org/launchsettings.json",
   "version": "0.2.0",
   "configurations": [
     {
-      "type": "node-terminal",
+      "type": "node",
       "name": "管理端 H5：启动 dev 服务并用 Chrome 调试",
       "request": "launch",
-      "command": "pnpm dev:h5",
       "cwd": "${workspaceFolder}",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["run", "dev:h5"],
+      "env": { "NO_COLOR": "1", "BROWSER": "none" },
+      "console": "internalConsole",
+      "internalConsoleOptions": "openOnSessionStart",
+      "outputCapture": "std",
       "serverReadyAction": {
         "action": "debugWithChrome",
         "pattern": "Local:\\s+(https?://\\S+)",
@@ -17,21 +21,23 @@
       }
     },
     {
-      "type": "chrome",
-      "name": "针对 localhost 启动 Chrome",
+      "type": "node",
+      "name": "管理端 H5：启动 dev 服务并用 Edge 调试",
       "request": "launch",
-      "url": "http://localhost:9000",
-      "env": { "NODE_ENV": "development" },
-      "sourceMaps": true,
-      "webRoot": "${workspaceFolder}"
-    },
-    {
-      "type": "msedge",
-      "name": "针对 localhost 启动 Edge",
-      "request": "launch",
-      "url": "http://localhost:9000",
-      "sourceMaps": true,
-      "webRoot": "${workspaceFolder}"
+      "cwd": "${workspaceFolder}",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["run", "dev:h5"],
+      "env": { "NO_COLOR": "1", "BROWSER": "none" },
+      "console": "internalConsole",
+      "internalConsoleOptions": "openOnSessionStart",
+      "outputCapture": "std",
+      "serverReadyAction": {
+        "action": "debugWithEdge",
+        "pattern": "Local:\\s+(https?://\\S+)",
+        "uriFormat": "%s",
+        "webRoot": "${workspaceFolder}",
+        "killOnServerStop": true
+      }
     }
   ]
 }
