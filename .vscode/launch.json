@@ -3,41 +3,69 @@
   "configurations": [
     {
       "type": "node",
-      "name": "管理端 H5：启动 dev 服务并用 Chrome 调试",
+      "name": "管理端 H5：Chrome 调试",
       "request": "launch",
       "cwd": "${workspaceFolder}",
       "runtimeExecutable": "pnpm",
-      "runtimeArgs": ["run", "dev:h5"],
-      "env": { "NO_COLOR": "1", "BROWSER": "none" },
+      "runtimeArgs": [
+        "run",
+        "dev:h5"
+      ],
+      "env": {
+        "NO_COLOR": "1",
+        "BROWSER": "none"
+      },
       "console": "internalConsole",
       "internalConsoleOptions": "openOnSessionStart",
       "outputCapture": "std",
+      "preLaunchTask": "debug: 清理调试浏览器残留锁",
       "serverReadyAction": {
-        "action": "debugWithChrome",
+        "action": "startDebugging",
         "pattern": "Local:\\s+(https?://\\S+)",
-        "uriFormat": "%s",
-        "webRoot": "${workspaceFolder}",
+        "name": "管理端 H5：Chrome",
         "killOnServerStop": true
       }
     },
     {
+      "name": "管理端 H5：Chrome",
+      "type": "chrome",
+      "request": "launch",
+      "url": "http://localhost:9000/",
+      "webRoot": "${workspaceFolder}",
+      "userDataDir": "${userHome}/.vscode-debug-browsers/yudao-admin-uniapp-h5-chrome"
+    },
+    {
       "type": "node",
-      "name": "管理端 H5：启动 dev 服务并用 Edge 调试",
+      "name": "管理端 H5：Edge 调试",
       "request": "launch",
       "cwd": "${workspaceFolder}",
       "runtimeExecutable": "pnpm",
-      "runtimeArgs": ["run", "dev:h5"],
-      "env": { "NO_COLOR": "1", "BROWSER": "none" },
+      "runtimeArgs": [
+        "run",
+        "dev:h5"
+      ],
+      "env": {
+        "NO_COLOR": "1",
+        "BROWSER": "none"
+      },
       "console": "internalConsole",
       "internalConsoleOptions": "openOnSessionStart",
       "outputCapture": "std",
+      "preLaunchTask": "debug: 清理调试浏览器残留锁",
       "serverReadyAction": {
-        "action": "debugWithEdge",
+        "action": "startDebugging",
         "pattern": "Local:\\s+(https?://\\S+)",
-        "uriFormat": "%s",
-        "webRoot": "${workspaceFolder}",
+        "name": "管理端 H5：Edge",
         "killOnServerStop": true
       }
+    },
+    {
+      "name": "管理端 H5：Edge",
+      "type": "msedge",
+      "request": "launch",
+      "url": "http://localhost:9000/",
+      "webRoot": "${workspaceFolder}",
+      "userDataDir": "${userHome}/.vscode-debug-browsers/yudao-admin-uniapp-h5-edge"
     }
   ]
 }
